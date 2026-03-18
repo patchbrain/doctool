@@ -7,6 +7,8 @@ from pathlib import Path
 from docx import Document
 from .models import MergeGroup  # noqa: F401 — re-exported for callers
 from .extractor import FieldExtractor, build_style_map  # noqa: F401 — used by loader in Plan 04
+from .formatter import Formatter, MIN_RUN_FOR_HYPHEN  # noqa: F401 — re-exported for callers
+from .grouper import Grouper  # noqa: F401 — re-exported for callers
 
 
 def analyze(docx_path: Path) -> tuple:
