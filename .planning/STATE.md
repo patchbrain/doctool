@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 03-distribution-and-packaging-03-01-PLAN.md
-last_updated: "2026-03-18T18:13:54.327Z"
+stopped_at: "Completed 03-distribution-and-packaging-03-02-PLAN.md (checkpoint: awaiting CI run verification)"
+last_updated: "2026-03-18T18:18:19.094Z"
 last_activity: 2026-03-18 — Roadmap created
 progress:
   total_phases: 3
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 8
-  completed_plans: 7
+  completed_plans: 8
   percent: 25
 ---
 
@@ -57,6 +57,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 02-pyside6-gui P01 | 15min | 3 tasks | 4 files |
 | Phase 02-pyside6-gui P02 | 8min | 2 tasks | 2 files |
 | Phase 03-distribution-and-packaging P01 | 34min | 3 tasks | 5 files |
+| Phase 03-distribution-and-packaging P02 | 1min | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -86,6 +87,8 @@ Recent decisions affecting current work:
 - [Phase 03-distribution-and-packaging]: macOS spec uses --onedir + COLLECT + BUNDLE (not --onefile); onefile+windowed deprecated in PyInstaller 6.x, hard error in v7.0
 - [Phase 03-distribution-and-packaging]: pathex=[src_path] mandatory in DocTools.spec: sys.path.insert in main.py is runtime-only; PyInstaller static analysis cannot see it without pathex
 - [Phase 03-distribution-and-packaging]: build-backend changed from setuptools.backends.legacy:build to setuptools.build_meta — legacy path not importable in uv build isolation
+- [Phase 03-distribution-and-packaging]: CI workflow triggers on release branch push (not tags) with build-N versioning for iterative testing
+- [Phase 03-distribution-and-packaging]: No code signing in CI workflow: v1 uses right-click workaround (macOS) and More info → Run anyway (Windows); EV certificate deferred to v2
 
 ### Pending Todos
 
@@ -99,6 +102,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-18T18:13:54.325Z
-Stopped at: Completed 03-distribution-and-packaging-03-01-PLAN.md
+Last session: 2026-03-18T18:18:19.092Z
+Stopped at: Completed 03-distribution-and-packaging-03-02-PLAN.md (checkpoint: awaiting CI run verification)
 Resume file: None
