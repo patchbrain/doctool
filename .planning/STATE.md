@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-core-xml-processing-engine-04-PLAN.md
-last_updated: "2026-03-18T04:01:10.732Z"
+stopped_at: Completed 02-pyside6-gui-01-PLAN.md
+last_updated: "2026-03-18T07:04:27.726Z"
 last_activity: 2026-03-18 — Roadmap created
 progress:
   total_phases: 3
   completed_phases: 1
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 6
+  completed_plans: 5
   percent: 25
 ---
 
@@ -54,6 +54,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 01-core-xml-processing-engine P02 | 4 | 2 tasks | 5 files |
 | Phase 01-core-xml-processing-engine P03 | 3min | 4 tasks | 6 files |
 | Phase 01-core-xml-processing-engine P04 | 4min | 2 tasks | 4 files |
+| Phase 02-pyside6-gui P01 | 15min | 3 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -74,6 +75,9 @@ Recent decisions affecting current work:
 - [Phase 01-core-xml-processing-engine]: MIN_RUN_FOR_HYPHEN=3: two consecutive citations yield comma ([1,2]) not hyphen; overrideable in one line for journals requiring [1-2]
 - [Phase 01-core-xml-processing-engine]: CT_P.xpath() without namespaces kwarg in mutator: same CT_P auto-inject pattern from Plans 02-03 applies to _validate_triad_balance and test XPath calls
 - [Phase 01-core-xml-processing-engine]: Explicit inline superscript in merged result run: always add w:vertAlign w:val='superscript' to new result run rPr — CORE-07 guaranteed self-contained, not style-dependent
+- [Phase 02-pyside6-gui]: Qt6 scoped enums only: Qt.ItemFlag.ItemIsUserCheckable, Qt.CheckState.Checked — never Qt4/5 flat names; raises AttributeError in PySide6 6.x
+- [Phase 02-pyside6-gui]: Hold self._worker reference on MainWindow to prevent QThread GC crash during background analysis
+- [Phase 02-pyside6-gui]: itemChanged.disconnect in try/except RuntimeError before list populate, reconnect after — prevents spurious _on_item_changed calls
 
 ### Pending Todos
 
@@ -87,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-18T03:57:32.835Z
-Stopped at: Completed 01-core-xml-processing-engine-04-PLAN.md
+Last session: 2026-03-18T07:04:27.724Z
+Stopped at: Completed 02-pyside6-gui-01-PLAN.md
 Resume file: None

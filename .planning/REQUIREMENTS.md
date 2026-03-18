@@ -8,19 +8,19 @@
 ### 核心处理 (CORE)
 
 - [x] **CORE-01**: 工具能从 docx 文件中识别 Word REF 交叉引用字段上标（包括直接格式 `w:vertAlign` 和字符样式 `FootnoteReference` 两种来源）
-- [ ] **CORE-02**: 连续编号上标合并为连字符格式：`[1][2][3]` → `[1-3]`（使用 U+002D 连字符，非破折号）
-- [ ] **CORE-03**: 非连续编号上标合并为逗号格式：`[1][3][5]` → `[1,3,5]`
-- [ ] **CORE-04**: 混合情况正确处理：`[1][2][3][5][6]` → `[1-3,5,6]`
+- [x] **CORE-02**: 连续编号上标合并为连字符格式：`[1][2][3]` → `[1-3]`（使用 U+002D 连字符，非破折号）
+- [x] **CORE-03**: 非连续编号上标合并为逗号格式：`[1][3][5]` → `[1,3,5]`
+- [x] **CORE-04**: 混合情况正确处理：`[1][2][3][5][6]` → `[1-3,5,6]`
 - [x] **CORE-05**: 按结构相邻性判断可合并组（同段落内、之间无非上标内容的相邻字段），不按数字相邻性
-- [ ] **CORE-06**: 合并后保留 Word REF 交叉引用字段结构（字段仍可在 Word 中更新）
-- [ ] **CORE-07**: 合并后保留上标格式（superscript 样式不丢失）
+- [x] **CORE-06**: 合并后保留 Word REF 交叉引用字段结构（字段仍可在 Word 中更新）
+- [x] **CORE-07**: 合并后保留上标格式（superscript 样式不丢失）
 - [x] **CORE-08**: 处理结果输出到新文件，不覆盖原始文件
 
 ### GUI
 
-- [ ] **GUI-01**: 用户可以通过文件对话框或拖拽选择 docx 文件
-- [ ] **GUI-02**: 工具分析文件后，以列表形式预览所有将被合并的上标组（显示合并前 → 合并后）
-- [ ] **GUI-03**: 用户可在预览列表中逐组勾选/取消，只有勾选的组才会被合并
+- [x] **GUI-01**: 用户可以通过文件对话框或拖拽选择 docx 文件
+- [x] **GUI-02**: 工具分析文件后，以列表形式预览所有将被合并的上标组（显示合并前 → 合并后）
+- [x] **GUI-03**: 用户可在预览列表中逐组勾选/取消，只有勾选的组才会被合并
 - [ ] **GUI-04**: 用户确认后，工具生成处理后的新 docx 文件，并提示保存路径
 
 ### 分发
@@ -59,16 +59,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | CORE-01 | Phase 1 | Complete |
-| CORE-02 | Phase 1 | Pending |
-| CORE-03 | Phase 1 | Pending |
-| CORE-04 | Phase 1 | Pending |
+| CORE-02 | Phase 1 | Complete |
+| CORE-03 | Phase 1 | Complete |
+| CORE-04 | Phase 1 | Complete |
 | CORE-05 | Phase 1 | Complete |
-| CORE-06 | Phase 1 | Pending |
-| CORE-07 | Phase 1 | Pending |
+| CORE-06 | Phase 1 | Complete |
+| CORE-07 | Phase 1 | Complete |
 | CORE-08 | Phase 1 | Complete |
-| GUI-01 | Phase 2 | Pending |
-| GUI-02 | Phase 2 | Pending |
-| GUI-03 | Phase 2 | Pending |
+| GUI-01 | Phase 2 | Complete |
+| GUI-02 | Phase 2 | Complete |
+| GUI-03 | Phase 2 | Complete |
 | GUI-04 | Phase 2 | Pending |
 | DIST-01 | Phase 3 | Pending |
 | DIST-02 | Phase 3 | Pending |
