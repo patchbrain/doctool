@@ -59,7 +59,11 @@ Plans:
   1. On macOS, the .app bundle launches and completes a full merge workflow without any Python installation
   2. On Windows 11, the .exe launches and completes a full merge workflow without any Python installation
   3. GitHub Actions produces both platform binaries from a single push to the release branch
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — PyInstaller dev deps, --smoke-test branch in main.py, DocTools.spec (macOS onedir+BUNDLE, Windows onefile), local build verification (DIST-01, DIST-02)
+- [ ] 03-02-PLAN.md — GitHub Actions release.yml: parallel macOS+Windows build jobs, DMG creation, smoke tests, artifact upload, gh release create (DIST-01, DIST-02)
 
 ## Progress
 
@@ -70,4 +74,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Core XML Processing Engine | 4/4 | Complete    | 2026-03-18 |
 | 2. PySide6 GUI | 2/2 | Complete    | 2026-03-18 |
-| 3. Distribution and Packaging | 0/? | Not started | - |
+| 3. Distribution and Packaging | 0/2 | Not started | - |
