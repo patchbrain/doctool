@@ -3,6 +3,7 @@
 Usage:
     python main.py
     uv run python main.py
+    python main.py --smoke-test   # headless CI validation: verify imports, exit 0
 """
 import sys
 from pathlib import Path
@@ -11,11 +12,20 @@ from pathlib import Path
 # when running from the project root without installing the package.
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-from PySide6.QtWidgets import QApplication
-from gui.app import MainWindow
-
 
 def main() -> None:
+    # Headless smoke test for CI: exercises all critical imports, exits 0 without
+    # opening a window. Used by GitHub Actions after building the binary to confirm
+    # the bundle resolved all dependencies correctly.
+    if "--smoke-test" in sys.argv:
+        from processor import analyze, apply_merges  # noqa: F401
+        from gui.app import MainWindow  # noqa: F401
+        print("smoke-test: imports OK")
+        sys.exit(0)
+
+    from PySide6.QtWidgets import QApplication
+    from gui.app import MainWindow
+
     app = QApplication(sys.argv)
     win = MainWindow()
     win.show()
