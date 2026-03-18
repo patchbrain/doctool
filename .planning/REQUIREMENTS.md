@@ -21,7 +21,7 @@
 - [x] **GUI-01**: 用户可以通过文件对话框或拖拽选择 docx 文件
 - [x] **GUI-02**: 工具分析文件后，以列表形式预览所有将被合并的上标组（显示合并前 → 合并后）
 - [x] **GUI-03**: 用户可在预览列表中逐组勾选/取消，只有勾选的组才会被合并
-- [ ] **GUI-04**: 用户确认后，工具生成处理后的新 docx 文件，并提示保存路径
+- [x] **GUI-04**: 用户确认后，工具生成处理后的新 docx 文件，并提示保存路径
 
 ### 分发
 
@@ -69,7 +69,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GUI-01 | Phase 2 | Complete |
 | GUI-02 | Phase 2 | Complete |
 | GUI-03 | Phase 2 | Complete |
-| GUI-04 | Phase 2 | Pending |
+| GUI-04 | Phase 2 | Complete |
 | DIST-01 | Phase 3 | Pending |
 | DIST-02 | Phase 3 | Pending |
 

@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 02-pyside6-gui-01-PLAN.md
-last_updated: "2026-03-18T07:04:27.726Z"
+stopped_at: "Checkpoint reached: 02-pyside6-gui-02 awaiting human-verify"
+last_updated: "2026-03-18T07:09:24.387Z"
 last_activity: 2026-03-18 — Roadmap created
 progress:
   total_phases: 3
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
   percent: 25
 ---
 
@@ -55,6 +55,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 01-core-xml-processing-engine P03 | 3min | 4 tasks | 6 files |
 | Phase 01-core-xml-processing-engine P04 | 4min | 2 tasks | 4 files |
 | Phase 02-pyside6-gui P01 | 15min | 3 tasks | 4 files |
+| Phase 02-pyside6-gui P02 | 8min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,9 @@ Recent decisions affecting current work:
 - [Phase 02-pyside6-gui]: Qt6 scoped enums only: Qt.ItemFlag.ItemIsUserCheckable, Qt.CheckState.Checked — never Qt4/5 flat names; raises AttributeError in PySide6 6.x
 - [Phase 02-pyside6-gui]: Hold self._worker reference on MainWindow to prevent QThread GC crash during background analysis
 - [Phase 02-pyside6-gui]: itemChanged.disconnect in try/except RuntimeError before list populate, reconnect after — prevents spurious _on_item_changed calls
+- [Phase 02-pyside6-gui]: Tests for _run_merge() must set win._current_path before calling _on_analyze_done since _run_merge builds suggested path from _current_path.parent
+- [Phase 02-pyside6-gui]: app.exec() (Qt6 naming) in main.py, not deprecated exec_()
+- [Phase 02-pyside6-gui]: Module-level patch path for Qt dialogs: patch('gui.app.QFileDialog.getSaveFileName')
 
 ### Pending Todos
 
@@ -91,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-18T07:04:27.724Z
-Stopped at: Completed 02-pyside6-gui-01-PLAN.md
+Last session: 2026-03-18T07:09:24.385Z
+Stopped at: Checkpoint reached: 02-pyside6-gui-02 awaiting human-verify
 Resume file: None

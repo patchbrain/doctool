@@ -13,7 +13,7 @@ Build a cross-platform desktop tool that merges consecutive Word cross-reference
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Core XML Processing Engine** - Tested Python processing core that correctly extracts, groups, formats, and mutates Word REF fields (completed 2026-03-18)
-- [ ] **Phase 2: PySide6 GUI** - Runnable desktop application with file picker, preview panel, and selective merge workflow
+- [x] **Phase 2: PySide6 GUI** - Runnable desktop application with file picker, preview panel, and selective merge workflow (completed 2026-03-18)
 - [ ] **Phase 3: Distribution and Packaging** - Standalone macOS .app and Windows .exe binaries built via GitHub Actions
 
 ## Phase Details
@@ -69,5 +69,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core XML Processing Engine | 4/4 | Complete    | 2026-03-18 |
-| 2. PySide6 GUI | 1/2 | In Progress|  |
+| 2. PySide6 GUI | 2/2 | Complete   | 2026-03-18 |
 | 3. Distribution and Packaging | 0/? | Not started | - |
