@@ -28,7 +28,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Given a docx with mixed adjacency `[1][2][3][5][6]`, `analyze()` returns a MergeGroup with formatted result `[1-3,5,6]`
   4. After `apply_merges()`, the output docx opens in Word without field errors and REF fields remain updatable
   5. After `apply_merges()`, the original input file is unchanged and a new file is created at the specified output path
-**Plans**: TBD
+**Plans**: 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold, data models (FieldInfo/MergeGroup), DocxLoader, conftest fixtures
+- [ ] 01-02-PLAN.md — FieldExtractor: state machine field detection + style-inherited superscript resolution
+- [ ] 01-03-PLAN.md — Grouper (structural adjacency) + Formatter (GB/T 7714 range formatting), TDD
+- [ ] 01-04-PLAN.md — Mutator (safe fldChar merge) + wire public analyze()/apply_merges() API + integration tests
 
 ### Phase 2: PySide6 GUI
 **Goal**: Non-technical users can open the application, load a docx file, review proposed superscript merges, selectively approve or skip individual groups, and save a processed copy without touching the original
@@ -58,6 +64,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core XML Processing Engine | 0/? | Not started | - |
+| 1. Core XML Processing Engine | 0/4 | Ready to execute | - |
 | 2. PySide6 GUI | 0/? | Not started | - |
 | 3. Distribution and Packaging | 0/? | Not started | - |
