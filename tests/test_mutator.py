@@ -48,11 +48,12 @@ def test_superscript_preserved_on_merged_run(doc_consecutive_refs, tmp_path):
 
     # Reload and inspect paragraph XML
     doc2 = Document(str(output))
-    # Find paragraphs that contain a fldChar
+    # Find paragraphs that contain a fldChar.
+    # CT_P overrides xpath() to auto-inject OPC namespaces — no namespaces kwarg.
     found_superscript_on_result = False
     for para in doc2.paragraphs:
         p_elem = para._p
-        runs = p_elem.xpath('.//w:r', namespaces=NSMAP)
+        runs = p_elem.xpath('.//w:r')
         for run in runs:
             # Check if this run contains w:t (result run)
             t_elems = run.findall(f'{W}t')
@@ -92,7 +93,7 @@ def test_result_text_is_formatted_string(doc_consecutive_refs, tmp_path):
     all_texts = []
     for para in doc2.paragraphs:
         p_elem = para._p
-        for t in p_elem.xpath('.//w:t', namespaces=NSMAP):
+        for t in p_elem.xpath('.//w:t'):
             if t.text:
                 all_texts.append(t.text)
 
@@ -127,7 +128,7 @@ def test_fldchar_triad_balance_after_merge(doc_consecutive_refs, tmp_path):
     doc2 = Document(str(output))
     for para in doc2.paragraphs:
         p_elem = para._p
-        fld_chars = p_elem.xpath('.//w:fldChar', namespaces=NSMAP)
+        fld_chars = p_elem.xpath('.//w:fldChar')
         begins = sum(
             1 for fc in fld_chars
             if fc.get(f'{W}fldCharType') == 'begin'
@@ -153,7 +154,7 @@ def test_mixed_group_merge(doc_mixed_refs, tmp_path):
     all_texts = []
     for para in doc2.paragraphs:
         p_elem = para._p
-        for t in p_elem.xpath('.//w:t', namespaces=NSMAP):
+        for t in p_elem.xpath('.//w:t'):
             if t.text:
                 all_texts.append(t.text)
 
@@ -186,7 +187,7 @@ def test_deselected_group_skipped(doc_consecutive_refs, tmp_path):
     all_texts = []
     for para in doc3.paragraphs:
         p_elem = para._p
-        for t in p_elem.xpath('.//w:t', namespaces=NSMAP):
+        for t in p_elem.xpath('.//w:t'):
             if t.text:
                 all_texts.append(t.text)
     assert '[1]' in all_texts, f"Expected '[1]' text, got: {all_texts}"
