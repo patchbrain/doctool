@@ -6,6 +6,7 @@ Implementations are provided by Plans 02-04.
 from pathlib import Path
 from docx import Document
 from .models import MergeGroup  # noqa: F401 — re-exported for callers
+from .extractor import FieldExtractor, build_style_map  # noqa: F401 — used by loader in Plan 04
 
 
 def analyze(docx_path: Path) -> tuple:
