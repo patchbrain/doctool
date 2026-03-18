@@ -45,7 +45,11 @@ Plans:
   2. After loading, the application displays a list of detected merge groups showing the before and after for each group
   3. User can check or uncheck individual merge groups to control which ones are applied
   4. After clicking the merge action, a new file is saved and the application shows the output path
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — PySide6 + pytest-qt scaffold, MainWindow + AnalyzeWorker, file dialog + drag-drop + preview list + checkbox sync (GUI-01, GUI-02, GUI-03)
+- [ ] 02-02-PLAN.md — Merge & Save action (_run_merge, post-merge guards), main.py entry point, human-verify checkpoint (GUI-04)
 
 ### Phase 3: Distribution and Packaging
 **Goal**: End users on macOS and Windows 11 can download and run the tool without installing Python or any other dependency
@@ -65,5 +69,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core XML Processing Engine | 4/4 | Complete    | 2026-03-18 |
-| 2. PySide6 GUI | 0/? | Not started | - |
+| 2. PySide6 GUI | 0/2 | Not started | - |
 | 3. Distribution and Packaging | 0/? | Not started | - |
