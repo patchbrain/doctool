@@ -25,8 +25,8 @@
 
 ### 分发
 
-- [ ] **DIST-01**: 工具可在 macOS 上作为独立应用运行（无需安装 Python 或其他依赖）
-- [ ] **DIST-02**: 工具可在 Windows 11 上作为独立可执行文件运行（无需安装依赖）
+- [x] **DIST-01**: 工具可在 macOS 上作为独立应用运行（无需安装 Python 或其他依赖）
+- [x] **DIST-02**: 工具可在 Windows 11 上作为独立可执行文件运行（无需安装依赖）
 
 ## v2 Requirements
 
@@ -70,8 +70,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | GUI-02 | Phase 2 | Complete |
 | GUI-03 | Phase 2 | Complete |
 | GUI-04 | Phase 2 | Complete |
-| DIST-01 | Phase 3 | Pending |
-| DIST-02 | Phase 3 | Pending |
+| DIST-01 | Phase 3 | Complete |
+| DIST-02 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 14 total

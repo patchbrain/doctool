@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: "Checkpoint reached: 02-pyside6-gui-02 awaiting human-verify"
-last_updated: "2026-03-18T16:48:15.610Z"
+stopped_at: Completed 03-distribution-and-packaging-03-01-PLAN.md
+last_updated: "2026-03-18T18:13:54.327Z"
 last_activity: 2026-03-18 — Roadmap created
 progress:
   total_phases: 3
   completed_phases: 2
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 8
+  completed_plans: 7
   percent: 25
 ---
 
@@ -56,6 +56,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 01-core-xml-processing-engine P04 | 4min | 2 tasks | 4 files |
 | Phase 02-pyside6-gui P01 | 15min | 3 tasks | 4 files |
 | Phase 02-pyside6-gui P02 | 8min | 2 tasks | 2 files |
+| Phase 03-distribution-and-packaging P01 | 34min | 3 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,9 @@ Recent decisions affecting current work:
 - [Phase 02-pyside6-gui]: Tests for _run_merge() must set win._current_path before calling _on_analyze_done since _run_merge builds suggested path from _current_path.parent
 - [Phase 02-pyside6-gui]: app.exec() (Qt6 naming) in main.py, not deprecated exec_()
 - [Phase 02-pyside6-gui]: Module-level patch path for Qt dialogs: patch('gui.app.QFileDialog.getSaveFileName')
+- [Phase 03-distribution-and-packaging]: macOS spec uses --onedir + COLLECT + BUNDLE (not --onefile); onefile+windowed deprecated in PyInstaller 6.x, hard error in v7.0
+- [Phase 03-distribution-and-packaging]: pathex=[src_path] mandatory in DocTools.spec: sys.path.insert in main.py is runtime-only; PyInstaller static analysis cannot see it without pathex
+- [Phase 03-distribution-and-packaging]: build-backend changed from setuptools.backends.legacy:build to setuptools.build_meta — legacy path not importable in uv build isolation
 
 ### Pending Todos
 
@@ -95,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-18T07:09:24.385Z
-Stopped at: Checkpoint reached: 02-pyside6-gui-02 awaiting human-verify
+Last session: 2026-03-18T18:13:54.325Z
+Stopped at: Completed 03-distribution-and-packaging-03-01-PLAN.md
 Resume file: None
