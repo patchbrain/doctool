@@ -1,3 +1,19 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: planning
+stopped_at: Completed 01-core-xml-processing-engine-01-PLAN.md
+last_updated: "2026-03-18T03:37:06.903Z"
+last_activity: 2026-03-18 — Roadmap created
+progress:
+  total_phases: 3
+  completed_phases: 0
+  total_plans: 4
+  completed_plans: 1
+  percent: 25
+---
+
 # Project State
 
 ## Project Reference
@@ -14,7 +30,7 @@ Plan: 0 of ? in current phase
 Status: Ready to plan
 Last activity: 2026-03-18 — Roadmap created
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███░░░░░░░] 25%
 
 ## Performance Metrics
 
@@ -34,6 +50,7 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: -
 
 *Updated after each plan completion*
+| Phase 01-core-xml-processing-engine P01 | 4 | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -45,6 +62,9 @@ Recent decisions affecting current work:
 - Stack: Python 3.12 + PySide6 6.7.x + lxml 5.x + PyInstaller 6.x (verify versions against live PyPI before starting)
 - Architecture: Two-layer design — stateless processing core (no Qt) + PySide6 GUI (no lxml); communicate via plain data classes
 - Build order: Processor core before GUI; extraction before grouping before mutation; packaging last
+- [Phase 01-core-xml-processing-engine]: python-docx CT_P.xpath() pre-registers OPC namespaces — call without namespaces kwarg
+- [Phase 01-core-xml-processing-engine]: FieldInfo.runs typed as plain list for lxml _Element compatibility
+- [Phase 01-core-xml-processing-engine]: pytest==9.0.2 in pyproject.toml spec; pytest==8.3.5 installed for Python 3.9 runtime
 
 ### Pending Todos
 
@@ -58,6 +78,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-18
-Stopped at: Roadmap created, ready to begin planning Phase 1
+Last session: 2026-03-18T03:37:06.902Z
+Stopped at: Completed 01-core-xml-processing-engine-01-PLAN.md
 Resume file: None

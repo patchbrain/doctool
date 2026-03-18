@@ -7,14 +7,14 @@
 
 ### 核心处理 (CORE)
 
-- [ ] **CORE-01**: 工具能从 docx 文件中识别 Word REF 交叉引用字段上标（包括直接格式 `w:vertAlign` 和字符样式 `FootnoteReference` 两种来源）
+- [x] **CORE-01**: 工具能从 docx 文件中识别 Word REF 交叉引用字段上标（包括直接格式 `w:vertAlign` 和字符样式 `FootnoteReference` 两种来源）
 - [ ] **CORE-02**: 连续编号上标合并为连字符格式：`[1][2][3]` → `[1-3]`（使用 U+002D 连字符，非破折号）
 - [ ] **CORE-03**: 非连续编号上标合并为逗号格式：`[1][3][5]` → `[1,3,5]`
 - [ ] **CORE-04**: 混合情况正确处理：`[1][2][3][5][6]` → `[1-3,5,6]`
 - [ ] **CORE-05**: 按结构相邻性判断可合并组（同段落内、之间无非上标内容的相邻字段），不按数字相邻性
 - [ ] **CORE-06**: 合并后保留 Word REF 交叉引用字段结构（字段仍可在 Word 中更新）
 - [ ] **CORE-07**: 合并后保留上标格式（superscript 样式不丢失）
-- [ ] **CORE-08**: 处理结果输出到新文件，不覆盖原始文件
+- [x] **CORE-08**: 处理结果输出到新文件，不覆盖原始文件
 
 ### GUI
 
@@ -58,14 +58,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CORE-01 | Phase 1 | Pending |
+| CORE-01 | Phase 1 | Complete |
 | CORE-02 | Phase 1 | Pending |
 | CORE-03 | Phase 1 | Pending |
 | CORE-04 | Phase 1 | Pending |
 | CORE-05 | Phase 1 | Pending |
 | CORE-06 | Phase 1 | Pending |
 | CORE-07 | Phase 1 | Pending |
-| CORE-08 | Phase 1 | Pending |
+| CORE-08 | Phase 1 | Complete |
 | GUI-01 | Phase 2 | Pending |
 | GUI-02 | Phase 2 | Pending |
 | GUI-03 | Phase 2 | Pending |
