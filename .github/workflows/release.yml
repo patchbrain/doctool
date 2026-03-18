@@ -1,0 +1,133 @@
+# .github/workflows/release.yml
+# Builds standalone macOS .dmg and Windows .exe binaries and creates a GitHub Release.
+#
+# Triggers:
+#   - Push to the `release` branch
+#   - Manual workflow_dispatch from the Actions UI
+#
+# No code signing for v1.
+# macOS: right-click → Open to bypass Gatekeeper on first launch.
+# Windows: More info → Run anyway to bypass SmartScreen on first launch.
+
+name: Build and Release
+
+on:
+  push:
+    branches:
+      - release
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "latest"
+
+      - name: Install dependencies
+        run: uv sync --extra dev
+
+      - name: Build macOS app bundle
+        # uv run ensures PyInstaller runs inside the uv venv where PySide6/lxml/python-docx live.
+        # DocTools.spec uses sys.platform == 'darwin' branch: --onedir + BUNDLE -> DocTools.app
+        # --onefile + windowed is deprecated in PyInstaller 6.x (error in v7.0).
+        run: uv run pyinstaller DocTools.spec --noconfirm
+
+      - name: Create DMG
+        run: |
+          hdiutil create \
+            -volname "DocTools" \
+            -srcfolder dist/DocTools.app \
+            -ov \
+            -format UDZO \
+            dist/DocTools-macOS.dmg
+
+      - name: Smoke test
+        # Remove quarantine attribute so unsigned app can launch in CI without Gatekeeper blocking.
+        # --smoke-test: exercises all imports (processor.analyze, gui.app.MainWindow), exits 0.
+        run: |
+          xattr -cr dist/DocTools.app
+          dist/DocTools.app/Contents/MacOS/DocTools --smoke-test
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DocTools-macOS
+          path: dist/DocTools-macOS.dmg
+          retention-days: 30
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "latest"
+
+      - name: Install dependencies
+        run: uv sync --extra dev
+
+      - name: Build Windows exe
+        # DocTools.spec uses else branch (non-darwin): --onefile EXE -> DocTools.exe
+        run: uv run pyinstaller DocTools.spec --noconfirm
+
+      - name: Smoke test
+        # --smoke-test: exercises all imports, exits 0 without opening a window.
+        # continue-on-error: false — we want the build to fail if imports are broken.
+        run: dist\DocTools.exe --smoke-test
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DocTools-Windows
+          path: dist/DocTools.exe
+          retention-days: 30
+
+  release:
+    # Wait for both platform builds to succeed before creating the release.
+    needs: [build-macos, build-windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Required for gh release create to write to the repo
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download macOS artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: DocTools-macOS
+          path: release-assets/
+
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: DocTools-Windows
+          path: release-assets/
+
+      - name: Create GitHub Release
+        # gh CLI is pre-installed on all GitHub-hosted runners.
+        # Use GITHUB_RUN_NUMBER as the version identifier for branch-triggered builds.
+        # For production use, push a tag (e.g. v1.0.0) and reference github.ref_name.
+        run: |
+          VERSION="build-${{ github.run_number }}"
+          gh release create "${VERSION}" \
+            release-assets/DocTools-macOS.dmg \
+            release-assets/DocTools.exe \
+            --title "DocTools ${VERSION}" \
+            --notes "Automated build from the \`release\` branch.
+
+          ## First Launch Instructions
+
+          **macOS (Gatekeeper):** Right-click the .app inside the .dmg → Open → click Open in the dialog.
+          Or from Terminal: \`xattr -cr /path/to/DocTools.app\`
+
+          **Windows (SmartScreen):** Click More info → Run anyway.
+
+          Code signing is deferred to v2. See README for details."
+        env:
+          GH_TOKEN: ${{ github.token }}
