@@ -127,3 +127,44 @@ def test_drag_enter_accepts_docx(win, qtbot):
     mock_event2.mimeData.return_value.urls.return_value = [mock_url2]
     win.dragEnterEvent(mock_event2)
     mock_event2.ignore.assert_called_once()
+
+
+def test_run_merge_calls_apply_merges(win, qtbot):
+    """_run_merge calls apply_merges with (doc, groups, Path(out_path))."""
+    with patch("gui.app.apply_merges") as mock_apply, \
+         patch("gui.app.QFileDialog.getSaveFileName", return_value=("/tmp/out.docx", "")):
+        win._current_path = Path("/tmp/test.docx")
+        win._on_analyze_done(MagicMock(), make_groups(1))
+        win._run_merge()
+        mock_apply.assert_called_once_with(win._doc, win._groups, Path("/tmp/out.docx"))
+
+
+def test_status_shows_output_path(win, qtbot):
+    """After _run_merge(), status label contains the output path."""
+    with patch("gui.app.apply_merges"), \
+         patch("gui.app.QFileDialog.getSaveFileName", return_value=("/tmp/out.docx", "")):
+        win._current_path = Path("/tmp/test.docx")
+        win._on_analyze_done(MagicMock(), make_groups(1))
+        win._run_merge()
+        assert "/tmp/out.docx" in win._status_label.text()
+
+
+def test_merge_button_disabled_after_save(win, qtbot):
+    """After a successful _run_merge(), the merge button is disabled."""
+    with patch("gui.app.apply_merges"), \
+         patch("gui.app.QFileDialog.getSaveFileName", return_value=("/tmp/out.docx", "")):
+        win._current_path = Path("/tmp/test.docx")
+        win._on_analyze_done(MagicMock(), make_groups(1))
+        win._run_merge()
+        assert win._merge_btn.isEnabled() is False
+
+
+def test_merge_cancelled_when_dialog_returns_empty(win, qtbot):
+    """If the save dialog returns empty string, apply_merges is NOT called and button stays enabled."""
+    with patch("gui.app.apply_merges") as mock_apply, \
+         patch("gui.app.QFileDialog.getSaveFileName", return_value=("", "")):
+        win._current_path = Path("/tmp/test.docx")
+        win._on_analyze_done(MagicMock(), make_groups(1))
+        win._run_merge()
+        mock_apply.assert_not_called()
+        assert win._merge_btn.isEnabled() is True
