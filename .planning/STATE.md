@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-core-xml-processing-engine-03-PLAN.md
-last_updated: "2026-03-18T03:50:28.631Z"
+stopped_at: Completed 01-core-xml-processing-engine-04-PLAN.md
+last_updated: "2026-03-18T03:57:32.837Z"
 last_activity: 2026-03-18 — Roadmap created
 progress:
   total_phases: 3
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
   percent: 25
 ---
 
@@ -53,6 +53,7 @@ Progress: [███░░░░░░░] 25%
 | Phase 01-core-xml-processing-engine P01 | 4 | 2 tasks | 8 files |
 | Phase 01-core-xml-processing-engine P02 | 4 | 2 tasks | 5 files |
 | Phase 01-core-xml-processing-engine P03 | 3min | 4 tasks | 6 files |
+| Phase 01-core-xml-processing-engine P04 | 4min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,8 @@ Recent decisions affecting current work:
 - [Phase 01-core-xml-processing-engine]: FieldExtractor: check is_superscript on begin run first, then result runs — handles both inline vertAlign and style-inherited rStyle paths
 - [Phase 01-core-xml-processing-engine]: CT_P adjacency XPath uses .//w:r without namespaces kwarg — CT_P auto-injects OPC namespaces; avoids TypeError on CT elements
 - [Phase 01-core-xml-processing-engine]: MIN_RUN_FOR_HYPHEN=3: two consecutive citations yield comma ([1,2]) not hyphen; overrideable in one line for journals requiring [1-2]
+- [Phase 01-core-xml-processing-engine]: CT_P.xpath() without namespaces kwarg in mutator: same CT_P auto-inject pattern from Plans 02-03 applies to _validate_triad_balance and test XPath calls
+- [Phase 01-core-xml-processing-engine]: Explicit inline superscript in merged result run: always add w:vertAlign w:val='superscript' to new result run rPr — CORE-07 guaranteed self-contained, not style-dependent
 
 ### Pending Todos
 
@@ -84,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-18T03:50:28.629Z
-Stopped at: Completed 01-core-xml-processing-engine-03-PLAN.md
+Last session: 2026-03-18T03:57:32.835Z
+Stopped at: Completed 01-core-xml-processing-engine-04-PLAN.md
 Resume file: None
