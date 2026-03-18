@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-core-xml-processing-engine-01-PLAN.md
-last_updated: "2026-03-18T03:37:06.903Z"
+stopped_at: Completed 01-core-xml-processing-engine-02-PLAN.md
+last_updated: "2026-03-18T03:44:24.942Z"
 last_activity: 2026-03-18 — Roadmap created
 progress:
   total_phases: 3
   completed_phases: 0
   total_plans: 4
-  completed_plans: 1
+  completed_plans: 2
   percent: 25
 ---
 
@@ -51,6 +51,7 @@ Progress: [███░░░░░░░] 25%
 
 *Updated after each plan completion*
 | Phase 01-core-xml-processing-engine P01 | 4 | 2 tasks | 8 files |
+| Phase 01-core-xml-processing-engine P02 | 4 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,8 @@ Recent decisions affecting current work:
 - [Phase 01-core-xml-processing-engine]: python-docx CT_P.xpath() pre-registers OPC namespaces — call without namespaces kwarg
 - [Phase 01-core-xml-processing-engine]: FieldInfo.runs typed as plain list for lxml _Element compatibility
 - [Phase 01-core-xml-processing-engine]: pytest==9.0.2 in pyproject.toml spec; pytest==8.3.5 installed for Python 3.9 runtime
+- [Phase 01-core-xml-processing-engine]: python-docx CT elements (CT_P, CT_Styles) override xpath() to auto-inject OPC namespaces — never pass namespaces kwarg
+- [Phase 01-core-xml-processing-engine]: FieldExtractor: check is_superscript on begin run first, then result runs — handles both inline vertAlign and style-inherited rStyle paths
 
 ### Pending Todos
 
@@ -78,6 +81,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-18T03:37:06.902Z
-Stopped at: Completed 01-core-xml-processing-engine-01-PLAN.md
+Last session: 2026-03-18T03:44:24.941Z
+Stopped at: Completed 01-core-xml-processing-engine-02-PLAN.md
 Resume file: None
